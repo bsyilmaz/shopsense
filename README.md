@@ -22,6 +22,7 @@ cp .env.example .env               # then put your own API key in .env
 ## Run
 
 ```bash
+python -m src.data.toy             # tiny fake data – lets you start before the real data is ready
 python -m src.data.prepare_esci    # once: builds data/products.parquet, data/queries.parquet, data/qrels.parquet
 streamlit run app.py               # the application
 ```
@@ -30,6 +31,18 @@ Evaluation (fills the results table in the report):
 
 ```bash
 python -m src.eval.run_eval
+```
+
+## Team docs
+
+- **[docs/WORKFLOW.md](docs/WORKFLOW.md)** – branches, Pull Requests, merging, timeline
+- **[docs/tasks/](docs/tasks/)** – one detailed task file per member, with example AI prompts
+- **[docs/ai_usage.md](docs/ai_usage.md)** – AI usage log (report heading 9)
+
+## Tests
+
+```bash
+pytest -q        # also runs automatically on every Pull Request
 ```
 
 ## Project structure

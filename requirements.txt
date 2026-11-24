@@ -9,3 +9,4 @@ faiss-cpu>=1.8
 openai>=1.30
 python-dotenv>=1.0
 tqdm>=4.66
+pytest>=8.0
