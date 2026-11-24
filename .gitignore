@@ -8,6 +8,7 @@ __pycache__/
 *.pyc
 
 # data, indexes and model files (too large for git)
+models/
 data/*
 !data/README.md
 *.faiss
