@@ -56,6 +56,8 @@ pytest -q        # also runs automatically on every Pull Request
 | `src/retrieval/dense.py` | Embedding models + FAISS | Kutay |
 | `src/retrieval/hybrid.py`, `rerank.py` | RRF fusion + cross-encoder | Abdulkader |
 | `src/explain/llm_explainer.py` | LLM match explanations, cost/latency log | Bayram |
+| `src/explain/check_explanations.py` | Explanation quality check (prompt v1 vs v2) | Bayram |
+| `src/value/gain_value.py` | Gain & Value figures for report section 6 | Bayram |
 | `src/eval/metrics.py`, `run_eval.py` | Recall@k, MRR, nDCG, latency | Mehmet Emin |
 
 ## Data

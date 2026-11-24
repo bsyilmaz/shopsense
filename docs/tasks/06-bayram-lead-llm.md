@@ -5,6 +5,25 @@
 **Report:** Section 1 – Problem & Scope, Section 6 – Gain & Value · **Presentation:** opening (problem, user) + explanations and gain
 **Deadline:** explainer merged by **Mon 30 Nov**
 
+## Status
+Code for Part A and the tooling for Part B are done (branch `feature/llm`): robust explainer with
+fallback, parallel `explain_many`, cost/latency logging, cache, grounded-score check, prompt v1/v2,
+shared retriever instances in `registry.py`, quality-check script, gain & value script, tests,
+report drafts `docs/report/01_problem_scope.md` and `docs/report/06_gain_value.md`.
+**Still to do by you (needs your API key and our real runs):** the run steps below.
+
+## Run steps (after the other methods are merged, on the final data)
+```powershell
+# 1. API key in .env (OPENAI_API_KEY=...), then:
+python -m src.explain.check_explanations generate      # 20 pairs × prompt v1 and v2
+# 2. open results/explanation_check.csv, fill judge_correct (correct/partial/wrong) and judge_invented (yes/no)
+python -m src.explain.check_explanations summarize     # -> results/explanation_summary.csv
+# 3. after Mehmet Emin's final run_eval and a few searches with explanations in the app:
+python -m src.value.gain_value                          # -> results/gain_value.md
+# 4. optional user test: docs/user_test_protocol.md, then run step 3 again
+```
+Then copy the numbers into the [brackets] of the two report drafts.
+
 ## Part A – LLM match explanations
 1. The draft in `llm_explainer.py` already calls the API, returns JSON and logs tokens/latency/cost.
 2. Fill `PRICE_PER_1M_INPUT/OUTPUT` from the provider's **official pricing page** (save the URL + date in a comment and in the report).
