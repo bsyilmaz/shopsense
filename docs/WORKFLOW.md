@@ -41,10 +41,11 @@ Shared files (`requirements.txt`, `README.md`, `docs/ai_usage.md`): you may add 
    cd shopsense
    python -m venv .venv
    .venv\Scripts\activate          # Mac/Linux: source .venv/bin/activate
-   pip install -r requirements.txt
+   pip install -r requirements.txt   # large: pulls PyTorch (can be a few GB) – let it finish
    python -m src.data.toy           # tiny fake data so you can start right now
    pytest -q                        # should pass (unfinished methods are "skipped")
    ```
+   The first run of the dense model and the reranker downloads them from Hugging Face (~100 MB each) – needs internet once.
 4. If you need the LLM: `copy .env.example .env` and put the key Bayram gives you in `.env`. **Never commit `.env`.**
 
 ## Daily loop
