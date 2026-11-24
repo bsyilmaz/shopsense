@@ -8,7 +8,7 @@
 The baselines are the reference point of the whole project: every other method is reported as
 "X% better than BM25". A clean, correct baseline is what makes our comparison fair.
 
-## Scope (exactly this – nothing more is required)
+## Scope
 
 1. **BM25** in `bm25.py`, implementing the `Retriever` interface in `src/retrieval/base.py`:
    - `fit(products)`: lowercase, tokenize (simple regex `\w+` is fine), build `rank_bm25.BM25Okapi`.
