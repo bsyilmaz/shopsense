@@ -1,0 +1,7 @@
+# AI Usage Log
+
+Add a row whenever an AI tool produces or changes code, text or slides. This becomes heading 9 of the report.
+
+| Tool | What it was used for | Part of the project | Team member(s) | How the output was checked |
+|---|---|---|---|---|
+| Claude | Generated the initial repository skeleton (folder structure, Retriever interface, TF-IDF baseline, metrics, Streamlit stub, README) | Whole repository | Bayram Selim Yılmaz | |
