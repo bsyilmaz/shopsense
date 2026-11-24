@@ -27,4 +27,10 @@ class RerankRetriever(Retriever):
         return self
 
     def search(self, query: str, k: int = 10) -> list[Result]:
+        # Starting point (pseudocode):
+        # 1. in fit (or lazily here): self.model = CrossEncoder(self.model_name)
+        # 2. cands = self.first_stage.search(query, k=self.candidates)
+        # 3. pairs = [(query, self.texts[c.product_id][:2000]) for c in cands]
+        # 4. scores = self.model.predict(pairs)
+        # 5. sort cands by the new scores (descending), return the top-k as Result objects
         raise NotImplementedError("Abdulkader: implement cross-encoder reranking")

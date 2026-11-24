@@ -26,4 +26,10 @@ class HybridRetriever(Retriever):
         return self
 
     def search(self, query: str, k: int = 10) -> list[Result]:
+        # Starting point (pseudocode):
+        # fused = {}                                    # product_id -> score
+        # for r in self.retrievers:
+        #     for rank, res in enumerate(r.search(query, k=self.candidates), start=1):
+        #         fused[pid] = fused.get(pid, 0) + 1 / (self.rrf_k + rank)
+        # sort fused by score (descending), return the top-k as Result objects
         raise NotImplementedError("Abdulkader: implement RRF fusion")
