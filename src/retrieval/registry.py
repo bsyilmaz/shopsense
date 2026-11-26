@@ -3,9 +3,14 @@
 - A method appears automatically in the app and the results table once its code is merged.
 - BM25 and Dense are fitted ONCE and shared by the hybrid and reranker variants, so the app does
   not index the products three times.
-- Model names can be overridden in .env (e.g. a local folder):
-      SHOPSENSE_DENSE_MODEL=models/all-MiniLM-L6-v2
-      SHOPSENSE_RERANK_MODEL=models/ms-marco-MiniLM-L-6-v2
+- Dense models: the main model (used alone and inside the hybrid/reranker) is BAAI/bge-small-en-v1.5,
+  chosen by Kutay's dev-split comparison (docs/dense_evaluation.md). The two other compared models are
+  also built as extra rows so the final table shows all three on the test split.
+- Model names can be overridden in .env (a Hugging Face id or a local folder):
+      SHOPSENSE_DENSE_MODEL=BAAI/bge-small-en-v1.5
+      SHOPSENSE_EXTRA_DENSE=sentence-transformers/all-MiniLM-L6-v2,sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+      SHOPSENSE_EXTRA_DENSE=            (empty: skip the extra models, e.g. for a faster app start)
+      SHOPSENSE_RERANK_MODEL=cross-encoder/ms-marco-MiniLM-L-6-v2
 """
 from __future__ import annotations
 
@@ -23,7 +28,11 @@ from .rerank import RerankRetriever
 from .tfidf import TfidfRetriever
 
 load_dotenv()
-DENSE_MODEL = os.getenv("SHOPSENSE_DENSE_MODEL", "sentence-transformers/all-MiniLM-L6-v2")
+DENSE_MODEL = os.getenv("SHOPSENSE_DENSE_MODEL", "BAAI/bge-small-en-v1.5")
+EXTRA_DENSE = [m.strip() for m in os.getenv(
+    "SHOPSENSE_EXTRA_DENSE",
+    "sentence-transformers/all-MiniLM-L6-v2,sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+).split(",") if m.strip() and m.strip() != DENSE_MODEL]
 RERANK_MODEL = os.getenv("SHOPSENSE_RERANK_MODEL", "cross-encoder/ms-marco-MiniLM-L-6-v2")
 
 
@@ -74,7 +83,9 @@ def build_all(products: pd.DataFrame, verbose: bool = True) -> dict[str, Retriev
 
     add("TF-IDF", lambda: TfidfRetriever(sublinear_tf=True))
     bm25 = add("BM25", lambda: BM25Retriever())
-    dense = add("Dense", lambda: DenseRetriever(DENSE_MODEL))
+    dense = add(DenseRetriever(DENSE_MODEL).name, lambda: DenseRetriever(DENSE_MODEL))
+    for model in EXTRA_DENSE:  # comparison rows only; not used inside the hybrid
+        add(DenseRetriever(model).name, lambda m=model: DenseRetriever(m))
     if bm25 and dense:
         hybrid = add("Hybrid (BM25 + Dense)", lambda: HybridRetriever([_Prefitted(bm25), _Prefitted(dense)]))
         if hybrid:
