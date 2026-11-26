@@ -26,7 +26,7 @@ feature/bm25 ●──●─┘   \      /          /
 | Kutay | `feature/dense` | `src/retrieval/dense.py` | [03](tasks/03-kutay-dense.md) |
 | Abdulkader | `feature/hybrid-rerank` | `src/retrieval/hybrid.py`, `src/retrieval/rerank.py` | [04](tasks/04-abdulkader-hybrid-rerank.md) |
 | Fares | `feature/ui` | `app.py` | [05](tasks/05-fares-frontend.md) |
-| Bayram | `feature/llm` | `src/explain/*`, `src/retrieval/registry.py`, `base.py` | [06](tasks/06-bayram-lead-llm.md) |
+| Bayram | `feature/llm` | `src/explain/*`, `src/value/*`, `src/retrieval/registry.py`, `base.py` | [06](tasks/06-bayram-lead-llm.md) |
 
 Shared files (`requirements.txt`, `README.md`, `docs/ai_usage.md`): you may add lines; do not rewrite others' lines.
 **`base.py` (the interface) is frozen.** Ask Bayram in the group before changing it.
