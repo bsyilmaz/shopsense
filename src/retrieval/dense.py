@@ -1,4 +1,4 @@
-
+﻿
 """Dense embedding ranker with FAISS indexing and embedding cache."""
 
 from __future__ import annotations
@@ -23,8 +23,10 @@ class DenseRetriever(Retriever):
         model_name: str = "sentence-transformers/all-MiniLM-L6-v2",
         query_prefix: str | None = None,
         passage_prefix: str | None = None,
+        batch_size: int = 64,
     ):
         self.model_name = model_name
+        self.batch_size = batch_size
         self.name = f"Dense ({model_name.split('/')[-1]})"
 
         is_e5 = "e5-" in model_name.lower()
@@ -116,7 +118,7 @@ class DenseRetriever(Retriever):
             embeddings = self.model.encode(
                 passages,
                 normalize_embeddings=True,
-                batch_size=64,
+                batch_size=self.batch_size,
                 show_progress_bar=True,
                 convert_to_numpy=True,
             )
@@ -178,3 +180,4 @@ class DenseRetriever(Retriever):
             for score, idx in zip(scores[0], indices[0])
             if idx >= 0
         ]
+
