@@ -20,7 +20,7 @@ from .base import Result, Retriever
 class HybridRetriever(Retriever):
     name = "Hybrid (RRF)"
 
-    def __init__(self, retrievers: list[Retriever], rrf_k: int = 60, candidates: int = 50):
+    def __init__(self, retrievers: list[Retriever], rrf_k: int = 30, candidates: int = 100):
         self.retrievers = retrievers
         self.rrf_k = rrf_k
         self.candidates = candidates
