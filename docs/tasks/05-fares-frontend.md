@@ -10,14 +10,16 @@ The app is what the instructor sees first. Requirement R1: it must accept **new*
 ## What to build (in this order)
 1. **Search page (exists):** query box, method selector, top-10 results. Show product title in bold (text up to the first `.`) and a short snippet.
 2. **Compare mode** – the key demo moment: two columns side by side, *TF-IDF/BM25* (left) vs *our best method* (right) for the same query. Highlight products that appear only on the right.
-3. **Explanation cards:** a button "Explain matches" → for each of the top-5 results call
-   `src.explain.llm_explainer.explain(query, text)` and show ✓ matched / ✗ missing / one-line summary.
-   Use `st.spinner` and cache with `st.cache_data` so the same query is not paid for twice.
+3. **Explanation cards:** a button "Explain matches" → call
+   `src.explain.llm_explainer.explain_many(query, [texts of the top-5])` (runs the 5 calls in parallel, keeps order)
+   and show ✓ `matched` / ✗ `missing` / `summary` for each. Each result also has `latency_ms`, `cost_usd`
+   and `ok`; if `ok` is False show a small warning instead of the card (e.g. no API key). Use `st.spinner`.
+   The explainer already caches repeated (query, product) pairs.
 4. **Metrics footer:** retrieval latency (ms), LLM latency, LLM cost for this query (from the explainer's return/log).
 5. **About tab:** the results table from `results/results.csv` (`st.dataframe`) so the instructor can see our evaluation in the app.
 6. Robustness: empty query, no API key (show a warning instead of crashing), a method failing.
 
-Until Bayram's explainer is merged, use a fake function returning `{"matched": ["demo"], "missing": [], "summary": "..."}`.
+The explainer works without an API key (returns `ok=False` and a fallback message), so you can build the cards right away.
 
 ## How to test
 ```bash
