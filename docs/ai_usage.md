@@ -6,3 +6,4 @@ Add a row whenever an AI tool produces or changes code, text or slides. This bec
 |---|---|---|---|---|
 | Claude | Generated the initial repository skeleton (folder structure, Retriever interface, TF-IDF baseline, metrics, Streamlit stub, README) | Whole repository | Bayram Selim Yılmaz | |
 | Claude | Wrote team workflow, per-member task files with example prompts, toy dataset, contract tests, GitHub Actions CI and PR template | docs/, tests/, .github/, src/data/toy.py | Bayram Selim Yılmaz | |
+| Claude Code | Improved the ESCI preparation script (cleaning, drop queries without an Exact product, dev/test split, data summary), wrote its tests and updated the data README | src/data/prepare_esci.py, tests/test_data.py, data/README.md | Mehmet Emin Akkaya | |
