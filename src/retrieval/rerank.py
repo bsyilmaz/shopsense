@@ -1,11 +1,16 @@
 """Cross-encoder reranker on top of any first-stage retriever. Owner: Abdulkader.
 
-TODO (Abdulkader):
-- search(): take the top `candidates` from `first_stage`, score (query, product text) pairs
-  with sentence_transformers.CrossEncoder, return the top-k by the new score.
-- Measure the extra latency the reranker adds — it goes in the results table.
+Two-stage retrieval:
+  1. the first stage (fast, e.g. hybrid BM25 + dense) picks `candidates` products from the whole catalogue;
+  2. a cross-encoder reads (query, product text) TOGETHER and re-scores only those candidates.
+
+Why only the top candidates? A cross-encoder needs one full Transformer pass per
+(query, product) pair and cannot pre-compute product vectors like a bi-encoder can.
+Running it on all ~10,000 products for every query would be far too slow.
 """
 from __future__ import annotations
+
+import time
 
 import pandas as pd
 
@@ -20,17 +25,31 @@ class RerankRetriever(Retriever):
         self.model_name = model_name
         self.candidates = candidates
         self.name = f"{first_stage.name} + reranker"
+        self.last_rerank_seconds = 0.0  # time spent in the cross-encoder during the last search()
 
     def fit(self, products: pd.DataFrame) -> "RerankRetriever":
+        # Imported here so that importing this module stays cheap (PyTorch is heavy).
+        from sentence_transformers import CrossEncoder
+
         self.first_stage.fit(products)
         self.texts = dict(zip(products["product_id"], products["text"]))
+        self.model = CrossEncoder(self.model_name)  # model_name may also be a local folder
         return self
 
     def search(self, query: str, k: int = 10) -> list[Result]:
-        # Starting point (pseudocode):
-        # 1. in fit (or lazily here): self.model = CrossEncoder(self.model_name)
-        # 2. cands = self.first_stage.search(query, k=self.candidates)
-        # 3. pairs = [(query, self.texts[c.product_id][:2000]) for c in cands]
-        # 4. scores = self.model.predict(pairs)
-        # 5. sort cands by the new scores (descending), return the top-k as Result objects
-        raise NotImplementedError("Abdulkader: implement cross-encoder reranking")
+        # Never fetch fewer than k candidates, otherwise we could return fewer than k results.
+        depth = max(self.candidates, k)
+        cands = self.first_stage.search(query, k=depth)
+        if not cands:
+            return []
+
+        # Truncate very long product texts to keep the cross-encoder input small.
+        pairs = [(query, self.texts[c.product_id][:2000]) for c in cands]
+
+        start = time.perf_counter()
+        scores = self.model.predict(pairs, batch_size=32, show_progress_bar=False)
+        self.last_rerank_seconds = time.perf_counter() - start
+
+        # sorted() is stable, so ties keep the first-stage order.
+        ranked = sorted(zip(cands, scores), key=lambda pair: float(pair[1]), reverse=True)
+        return [Result(c.product_id, float(s)) for c, s in ranked[:k]]
