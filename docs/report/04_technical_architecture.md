@@ -1,4 +1,4 @@
-﻿# 4. Technical Architecture
+# 4. Technical Architecture
 
 ShopSense combines lexical search, semantic search, hybrid ranking and LLM-based explanations in a single product search system.
 
@@ -16,7 +16,7 @@ TF-IDF and BM25 provide keyword-based search. These methods serve as baselines f
 Dense retrieval converts product texts and user queries into numerical embeddings. Three embedding models were evaluated on the development set. BAAI/bge-small-en-v1.5 was selected because it achieved the highest Recall@10 and MRR. It generates 384-dimensional embeddings. FAISS IndexFlatIP performs cosine similarity search using normalized FP32 vectors. Embeddings are cached in local NumPy files to reduce startup time.
 
 ### Hybrid Retrieval
-Reciprocal Rank Fusion (RRF) combines BM25 and dense retrieval rankings. The default configuration uses 50 candidates from each retriever and an RRF constant of 60.
+Reciprocal Rank Fusion (RRF) combines BM25 and dense retrieval rankings. It takes the top 100 candidates from each retriever and uses an RRF constant of 30; both values were tuned on the development split. The reranker then rescores the top 50 fused candidates.
 
 ### Reranking
 The cross-encoder/ms-marco-MiniLM-L-6-v2 model evaluates query-product pairs and reranks retrieved candidates. The architecture specifies local CPU execution with default FP32 precision.
