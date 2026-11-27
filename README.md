@@ -16,22 +16,31 @@ query → TF-IDF / BM25  ─┐
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-cp .env.example .env               # then put your own API key in .env
+cp .env.example .env               # then put your own API key in .env (Windows: copy .env.example .env)
 ```
+
+Data (once): download the two ESCI files into `data/` as described in [data/README.md](data/README.md), then
+
+```bash
+python -m src.data.prepare_esci    # builds data/products.parquet, data/queries.parquet, data/qrels.parquet
+python -m src.eval.run_eval        # optional: results/results.csv (shown in the app's About view)
+```
+
+No real data yet? `python -m src.data.toy` writes a 20-product fake dataset instead.
 
 ## Run
 
 ```bash
-python -m src.data.toy             # tiny fake data – lets you start before the real data is ready
-python -m src.data.prepare_esci    # once: builds data/products.parquet, data/queries.parquet, data/qrels.parquet
-streamlit run app.py               # the application
+streamlit run app.py
 ```
 
-Evaluation (fills the results table in the report):
+Opens in the browser at http://localhost:8501. The first start downloads the models from Hugging Face and
+embeds the products (a few minutes); later starts use the embedding cache. For a faster start, put
+`SHOPSENSE_EXTRA_DENSE=` in `.env` (skips the two comparison dense models).
+The app works without an API key; only the "Explain matches" cards then show as unavailable.
 
-```bash
-python -m src.eval.run_eval
-```
+In the app: **Search** (one method), **Compare** (baseline vs. our best method, 🆕 = found only on the
+right), **Explain matches** (LLM ✓/✗ cards with latency and cost), **About** (evaluation table).
 
 ## Team docs
 
