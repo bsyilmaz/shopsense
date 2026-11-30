@@ -14,6 +14,7 @@ import pandas as pd
 from sentence_transformers import SentenceTransformer
 
 from .base import Result, Retriever
+from .device import pick_device
 
 
 class DenseRetriever(Retriever):
@@ -64,7 +65,7 @@ class DenseRetriever(Retriever):
 
         self.model = SentenceTransformer(
             self.model_name,
-            device="cpu",
+            device=pick_device(),
         )
 
         # Generate a unique cache key for the dataset.

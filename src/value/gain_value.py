@@ -48,6 +48,8 @@ def quality_gain(res: pd.DataFrame, baseline: str, system: str | None) -> tuple[
 
 def llm_cost(log: pd.DataFrame, batch: pd.DataFrame | None, k: int) -> list[str]:
     ok = log[log["ok"].astype(str).str.lower() == "true"]
+    if "prompt_version" in ok.columns and (ok["prompt_version"] == "v2").any():
+        ok = ok[ok["prompt_version"] == "v2"]  # the prompt the app uses; v1 calls are only the quality baseline
     lines = ["### 2. Cost and latency of the explanations", ""]
     if ok.empty:
         return lines + ["No successful LLM calls logged yet."]

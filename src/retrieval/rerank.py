@@ -33,7 +33,9 @@ class RerankRetriever(Retriever):
 
         self.first_stage.fit(products)
         self.texts = dict(zip(products["product_id"], products["text"]))
-        self.model = CrossEncoder(self.model_name)  # model_name may also be a local folder
+        from .device import pick_device
+        # model_name may also be a local folder; GPU if available, otherwise CPU
+        self.model = CrossEncoder(self.model_name, device=pick_device())
         return self
 
     def search(self, query: str, k: int = 10) -> list[Result]:

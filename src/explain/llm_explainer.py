@@ -57,7 +57,12 @@ PRICES_PER_1M = {
     "gpt-5-nano": (0.05, 0.40),
     "gpt-5-mini": (0.25, 2.00),
     "gpt-6-luna": (0.10, 0.50),
+    # DeepSeek-V4.1-Flash-1017. Source: https://api-docs.deepseek.com/quick_start/pricing (checked 30 Nov 2026).
+    # DeepSeek bills peak / off-peak (off-peak = half) and gives a discount for cached input. We use the
+    # PEAK, cache-miss price for every token, so the reported cost is an upper bound of what was billed.
+    "deepseek-flash": (0.30, 1.20),
 }
+MAX_OUTPUT_TOKENS = 400  # the JSON answer is ~60-120 tokens; the cap keeps a runaway answer cheap
 
 PROMPTS = {
     # v1: first version, kept as the baseline for the before/after quality check.
@@ -180,7 +185,12 @@ def _client():
 def _call_llm(prompt: str) -> tuple[str, int, int]:
     client = _client()
     kwargs = dict(model=MODEL, messages=[{"role": "user", "content": prompt}],
-                  response_format={"type": "json_object"})
+                  response_format={"type": "json_object"}, max_tokens=MAX_OUTPUT_TOKENS)
+    if MODEL.startswith("deepseek"):
+        # DeepSeek models think by default (slower, more output tokens, temperature ignored).
+        # A match explanation is a short extraction task, so we switch thinking off.
+        # https://api-docs.deepseek.com/guides/thinking_mode/
+        kwargs["extra_body"] = {"thinking": {"type": "disabled"}}
     try:
         resp = client.chat.completions.create(temperature=0, **kwargs)
     except Exception as e:
