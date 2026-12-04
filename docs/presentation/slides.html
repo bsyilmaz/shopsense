@@ -238,7 +238,7 @@ img.arch { display: block; max-height: 138mm; max-width: 100%; margin: 0 auto; }
         <li><b>Unlabelled products count as irrelevant</b> – 29.8% of BM25's and 19.9% of the system's top-10 results had no label.</li>
         <li><b>Small catalogue</b> – 10,063 products, exact search.</li>
         <li><b>The reranker needs a GPU to be interactive</b> – 580 ms with a GPU, about 3.9 s on a CPU-only laptop.</li>
-        <li><b>Explanation check is small and LLM-judged</b> – 20 explanations per prompt, no human judges.</li>
+        <li><b>Explanation check is small and LLM-judged</b> – 20 explanations per prompt; the team also read them one by one, but those judgements were not recorded.</li>
         <li><b>Untuned BM25 baseline</b> – the gains may be slightly overstated.</li>
       </ul>
       <h2>Future work</h2>
@@ -246,7 +246,7 @@ img.arch { display: block; max-height: 138mm; max-width: 100%; margin: 0 auto; }
         <li>Multilingual embedding model and reranker; spelling correction before retrieval.</li>
         <li>Approximate index and inverted-index BM25 on the full ESCI catalogue.</li>
         <li>Smaller or quantized reranker for CPU-only machines.</li>
-        <li>Larger explanation check with several human judges; timed user test.</li>
+        <li>Larger explanation check with recorded human judgements; timed user test.</li>
       </ul>
     </div>
     <div>

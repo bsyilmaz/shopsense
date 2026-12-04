@@ -28,7 +28,8 @@ products, 30 November 2026; `results/results.csv`, `results/per_query.csv`, `res
   1,000 searches (`results/gain_value.md` §2), and the query and the explained product texts are
   sent to an external API.
 - **Small, LLM-judged explanation check.** The correctness figures rest on 20 explanations per prompt
-  and were judged by an LLM, not by people (section 6.3).
+  and were judged by an LLM. The team members also read the explanations themselves, but those
+  judgements were not recorded, so no human-judged figure is reported (section 6.3).
 - **One machine for latency.** All timings of the final run come from one laptop (Intel Core
   i7-10750H, 31.8 GB RAM, NVIDIA RTX 3070 Laptop GPU; `results/env.txt`). They compare methods but
   are not absolute numbers.
@@ -81,8 +82,8 @@ queries on which the final system is worse than BM25.
   *(Limitation: small catalogue.)*
 - **A faster reranker for CPU-only machines.** Rerank fewer candidates, or use a smaller or
   quantized cross-encoder, and measure the quality lost. *(Limitation: GPU needed.)*
-- **Better evidence for the explanations.** Judge a larger sample with several people, measure their
-  agreement, and run the timed user test in `docs/user_test_protocol.md`.
+- **Better evidence for the explanations.** Judge a larger sample with several people, record every
+  judgement, measure their agreement, and run the timed user test in `docs/user_test_protocol.md`.
   *(Limitation: small, LLM-judged check.)*
 - **Judging unlabelled results and a tuned baseline.** Label the unlabelled products in the top 10
   and tune BM25's k1 and b on the development split, to make the comparison fairer.

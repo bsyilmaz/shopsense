@@ -66,8 +66,10 @@ explanations costs nothing and takes 0.58 s; with explanations it takes about 1.
   (`results/env.txt`), after one warm-up query.
 
 **Limits of these figures.** 20 explanations per prompt is a small sample: 5% is one explanation
-out of 20. The judge is an LLM, so the correctness figures are an automated estimate; a larger
-sample judged by people is future work (section 7). We did not run the timed user test
+out of 20. The judge is an LLM, so the correctness figures are an automated estimate. All six team
+members also read the explanations one by one during development, but we did not record those
+judgements in a document, so we report no figures from that review. A larger sample judged by
+people with recorded scores is future work (section 7). We did not run the timed user test
 (`docs/user_test_protocol.md`), so we report no "seconds saved" figure.
 
 ## 6.4 Value in one paragraph
