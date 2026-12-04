@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ShopSense – presentation</title>
+<style>
+@page { size: 338.67mm 190.5mm; margin: 0; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Segoe UI", Arial, Helvetica, sans-serif; color: #1a1a1a; }
+.slide { width: 338.67mm; height: 190.5mm; padding: 10mm 18mm 12mm; page-break-after: always; position: relative; overflow: hidden; }
+.slide:last-child { page-break-after: auto; }
+h1 { font-size: 24pt; margin: 0 0 5mm; color: #1f3a5f; border-bottom: 2.5px solid #1f3a5f; padding-bottom: 3mm; }
+h2 { font-size: 17pt; margin: 0 0 3mm; color: #1f3a5f; }
+p, li { font-size: 16pt; line-height: 1.35; margin: 0 0 2mm; }
+ul, ol { margin: 0 0 3mm; padding-left: 7mm; }
+table { border-collapse: collapse; width: 100%; font-size: 13pt; }
+th, td { border: 1px solid #b8c2cc; padding: 1.3mm 2.4mm; text-align: left; vertical-align: top; }
+th { background: #e8eef5; }
+td.n, th.n { text-align: right; }
+tr.best td { background: #e6f4ea; font-weight: 600; }
+.cols { display: flex; gap: 10mm; }
+.cols > div { flex: 1; }
+.big { font-size: 30pt; font-weight: 700; color: #1f3a5f; line-height: 1.1; }
+.card { background: #f1f5f9; border-left: 4px solid #1f3a5f; padding: 4mm 5mm; margin-bottom: 4mm; }
+.card p { margin: 0; font-size: 13.5pt; }
+.small, .small p, .small li { font-size: 13pt; }
+.src { position: absolute; left: 18mm; bottom: 6mm; font-size: 9.5pt; color: #5b6770; }
+.no { position: absolute; right: 18mm; bottom: 6mm; font-size: 9.5pt; color: #5b6770; }
+.title { padding-top: 45mm; }
+.title h1 { font-size: 36pt; border: none; margin-bottom: 4mm; }
+code { font-family: Consolas, monospace; font-size: 0.92em; background: #f1f3f5; padding: 0 1mm; }
+img.arch { display: block; max-height: 138mm; max-width: 100%; margin: 0 auto; }
+</style>
+</head>
+<body>
+
+<section class="slide title">
+  <h1>ShopSense: Explainable Semantic Product Search with Hybrid Retrieval</h1>
+  <p style="font-size:18pt">SWE015 Introduction to Large Language Models – Final Project</p>
+  <p style="font-size:15pt;margin-top:8mm">Group 9 · Team <b>techstars</b> · Topic T10 – Semantic Search and Matching</p>
+  <p style="font-size:13pt;margin-top:6mm">Bayram Selim Yılmaz (team leader) · Mehmet Emin Akkaya · Enes Özbek · Kutay Büyükdereci · Abdulkader Barakat · Fares Mahmoud Hafez Fares</p>
+  <p style="font-size:12pt;color:#5b6770">https://github.com/bsyilmaz/shopsense · December 2026</p>
+</section>
+
+<section class="slide">
+  <h1>1. Problem and target user</h1>
+  <div class="cols">
+    <div>
+      <h2>The problem</h2>
+      <p>Shoppers describe a need in their own words: <i>"tv for cars"</i>, <i>"earbuds that don't fall out while running"</i>. Keyword search fails in two ways:</p>
+      <ul>
+        <li><b>Vocabulary mismatch</b> – query and product use different words, so a relevant product scores zero.</li>
+        <li><b>No reason given</b> – the shopper must open several product pages to check each requirement.</li>
+      </ul>
+      <h2>Target user</h2>
+      <ul>
+        <li>Online shoppers who search in natural language.</li>
+        <li>Small and medium online shops without a search team.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>What ShopSense does</h2>
+      <ol>
+        <li><b>Retrieval</b> – BM25 and sentence embeddings, fused with Reciprocal Rank Fusion.</li>
+        <li><b>Reranking</b> – a cross-encoder rescores the top 50 candidates.</li>
+        <li><b>Explanation</b> – an LLM lists which query requirements each top result meets (✓) or does not (✗).</li>
+        <li><b>Interface</b> – Streamlit app with a side-by-side comparison against the keyword baseline.</li>
+      </ol>
+      <div class="card"><p><b>Scope:</b> English subset of Amazon ESCI – 10,063 products, 500 labelled queries (100 development / 400 test). No personalisation, no model training.</p></div>
+    </div>
+  </div>
+  <div class="no">2</div>
+</section>
+
+<section class="slide">
+  <h1>2. Literature review</h1>
+  <table>
+    <tr><th>Source</th><th>What it proposes</th><th>Where it appears in ShopSense</th></tr>
+    <tr><td>[1] Robertson &amp; Zaragoza, 2009</td><td>BM25 from the probabilistic relevance framework</td><td>Baseline ranker; lexical half of the hybrid</td></tr>
+    <tr><td>[2] Reimers &amp; Gurevych, 2019 (Sentence-BERT)</td><td>Bi-encoder sentence embeddings compared by cosine similarity</td><td>Embedding models and library of the dense retriever</td></tr>
+    <tr><td>[3] Karpukhin et al., 2020 (DPR)</td><td>Dense dual-encoder retrieval as a first stage</td><td>Dense retrieval over product texts with FAISS</td></tr>
+    <tr><td>[4] Cormack, Clarke &amp; Büttcher, 2009</td><td>Reciprocal Rank Fusion of several ranked lists</td><td>Hybrid of the BM25 and dense rankings</td></tr>
+    <tr><td>[5] Nogueira &amp; Cho, 2019</td><td>BERT cross-encoder reranking of first-stage candidates</td><td>Reranker over the hybrid candidates</td></tr>
+    <tr><td>[6] Reddy et al., 2022</td><td>ESCI product-search benchmark with graded labels</td><td>Data, relevance labels and task definition</td></tr>
+  </table>
+  <div class="card" style="margin-top:6mm"><p><b>Gap we address:</b> these papers evaluate ranking quality; none shows the shopper <i>why</i> a product was returned. ShopSense adds an LLM explanation step and measures how often it is correct.</p></div>
+  <div class="src">Full references: report section 9. All six sources were opened and checked on the publisher page, ACL Anthology or arXiv.</div>
+  <div class="no">3</div>
+</section>
+
+<section class="slide">
+  <h1>3. Alternative methods</h1>
+  <table>
+    <tr><th>Criterion</th><th>A: BM25</th><th>B: Dense (bge-small)</th><th>C: Hybrid (RRF)</th><th>D: Hybrid + reranker</th><th>E: LLM as ranker</th></tr>
+    <tr><td>nDCG@10</td><td>0.6069</td><td>0.6805</td><td>0.6646</td><td><b>0.7109</b></td><td>not measured</td></tr>
+    <tr><td>Recall@10</td><td>0.5198</td><td>0.5821</td><td>0.5730</td><td><b>0.6118</b></td><td>not measured</td></tr>
+    <tr><td>Median latency per query</td><td>14.6 ms</td><td>22.3 ms</td><td>37.7 ms</td><td>580.1 ms</td><td>at least one LLM call per search</td></tr>
+    <tr><td>Cost per query</td><td>none (local)</td><td>none (local)</td><td>none (local)</td><td>none (local)</td><td>paid per token</td></tr>
+    <tr><td>Privacy</td><td>all data local</td><td>all data local</td><td>all data local</td><td>all data local</td><td>every query leaves the machine</td></tr>
+    <tr><td>Handles different wording</td><td>No</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+    <tr><td>Implemented?</td><td>Yes – baseline</td><td>Yes</td><td>Yes</td><td><b>Yes – chosen</b></td><td>No – described only</td></tr>
+  </table>
+  <div class="cols" style="margin-top:5mm">
+    <div class="card"><p><b>Why D:</b> best quality on every metric, no cost per search, all data stays local. E was rejected as the ranker: paid call, extra latency, queries sent to a third party.</p></div>
+    <div class="card"><p><b>Models:</b> open-source ranking models run locally; a small commercial LLM (DeepSeek <code>deepseek-flash</code>) only for explanations – $0.00094 per search, measured.</p></div>
+  </div>
+  <div class="src">Test split, 400 queries, our own run of 30 November 2026 (results/results.csv). Tuned on the development split: rrf_k = 30, 100 candidates, 50 reranked.</div>
+  <div class="no">4</div>
+</section>
+
+<section class="slide">
+  <h1>4. Technical architecture</h1>
+  <img class="arch" src="../architecture.png" alt="ShopSense architecture diagram">
+  <div class="src">Embedding model BAAI/bge-small-en-v1.5 (FP32, FAISS IndexFlatIP) · reranker cross-encoder/ms-marco-MiniLM-L-6-v2 · LLM: DeepSeek API, the only external service.</div>
+  <div class="no">5</div>
+</section>
+
+<section class="slide">
+  <h1>5. Implementation: data, test set and metrics</h1>
+  <div class="cols">
+    <div>
+      <h2>Data</h2>
+      <ul>
+        <li>Amazon Shopping Queries Dataset (ESCI), Apache 2.0, US/English.</li>
+        <li>10,063 products · 500 queries · 10,125 human relevance labels (Exact / Substitute / Complement / Irrelevant).</li>
+        <li>Product text = title + bullet points + description, cleaned.</li>
+      </ul>
+      <h2>Development / test split (seed 42)</h2>
+      <ul>
+        <li><b>100 development queries</b> – all tuning decisions.</li>
+        <li><b>400 test queries</b> – every reported number; not used for any decision.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Metrics</h2>
+      <ul>
+        <li><b>Recall@10 / @50</b> – share of the Exact products found.</li>
+        <li><b>MRR</b> – how soon the first Exact product appears.</li>
+        <li><b>nDCG@10</b> – ranking quality with graded labels.</li>
+        <li><b>Latency</b> – median and 95th percentile per query.</li>
+      </ul>
+      <h2>Engineering</h2>
+      <ul>
+        <li>All methods share one <code>Retriever</code> interface and one evaluation script.</li>
+        <li>46 automatic tests, run on every pull request.</li>
+        <li>One command to run: <code>streamlit run app.py</code>.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src">results/data_summary.txt · src/data/prepare_esci.py · src/eval/</div>
+  <div class="no">6</div>
+</section>
+
+<section class="slide">
+  <h1>6. Live demo</h1>
+  <div class="cols">
+    <div>
+      <h2>What we show</h2>
+      <ol>
+        <li><b>Search</b> – <code>tv for cars</code> with hybrid + reranker.</li>
+        <li><b>Explain matches</b> – ✓ / ✗ cards for the top 5, with LLM latency and cost.</li>
+        <li><b>Compare</b> – <code>square neck dresses for women</code>: BM25 on the left, ShopSense on the right; 🆕 marks products only ShopSense finds.</li>
+        <li><b>A failure</b> – <code>ecografo</code> (Spanish query, English models).</li>
+        <li><b>About</b> – the evaluation table inside the app.</li>
+      </ol>
+    </div>
+    <div>
+      <h2>Run it yourself</h2>
+      <div class="card"><p><code>pip install -r requirements.txt</code><br><code>copy .env.example .env</code><br><code>streamlit run app.py</code></p></div>
+      <p>The prepared data and the product embeddings are in the repository; the two small models are downloaded on the first start.</p>
+      <p>Search and comparison work without an API key; the key is only needed for the explanation cards.</p>
+    </div>
+  </div>
+  <div class="no">7</div>
+</section>
+
+<section class="slide">
+  <h1>7. Results (test split, 400 queries)</h1>
+  <table>
+    <tr><th>Method</th><th class="n">Recall@10</th><th class="n">Recall@50</th><th class="n">MRR</th><th class="n">nDCG@10</th><th class="n">Median latency (ms)</th><th class="n">p95 latency (ms)</th></tr>
+    <tr><td>TF-IDF</td><td class="n">0.4892</td><td class="n">0.7833</td><td class="n">0.6582</td><td class="n">0.5777</td><td class="n">17.3</td><td class="n">19.5</td></tr>
+    <tr><td>BM25 (baseline)</td><td class="n">0.5198</td><td class="n">0.7914</td><td class="n">0.6571</td><td class="n">0.6069</td><td class="n">14.6</td><td class="n">26.8</td></tr>
+    <tr><td>Dense (bge-small-en-v1.5)</td><td class="n">0.5821</td><td class="n">0.8712</td><td class="n">0.7340</td><td class="n">0.6805</td><td class="n">22.3</td><td class="n">26.9</td></tr>
+    <tr><td>Dense (all-MiniLM-L6-v2)</td><td class="n">0.5244</td><td class="n">0.8192</td><td class="n">0.6808</td><td class="n">0.6265</td><td class="n">13.7</td><td class="n">18.0</td></tr>
+    <tr><td>Dense (paraphrase-multilingual-MiniLM-L12-v2)</td><td class="n">0.4051</td><td class="n">0.7070</td><td class="n">0.5819</td><td class="n">0.4979</td><td class="n">21.6</td><td class="n">28.0</td></tr>
+    <tr><td>Hybrid (BM25 + Dense)</td><td class="n">0.5730</td><td class="n">0.8743</td><td class="n">0.7150</td><td class="n">0.6646</td><td class="n">37.7</td><td class="n">51.2</td></tr>
+    <tr class="best"><td>Hybrid + reranker</td><td class="n">0.6118</td><td class="n">0.8743</td><td class="n">0.7793</td><td class="n">0.7109</td><td class="n">580.1</td><td class="n">696.5</td></tr>
+  </table>
+  <ul style="margin-top:6mm">
+    <li><b>Hybrid + reranker is best on every quality metric</b>: nDCG@10 +17.1%, Recall@10 +17.7%, MRR +18.6% relative to BM25.</li>
+    <li>The hybrid alone is slightly worse than dense alone in the top 10; its benefit is the highest Recall@50, which the reranker uses.</li>
+    <li>The reranker is the expensive step: 37.7 ms → 580.1 ms per query.</li>
+  </ul>
+  <div class="src">results/results.csv · laptop with Intel Core i7-10750H, 31.8 GB RAM, NVIDIA RTX 3070 Laptop GPU · run of 30 November 2026</div>
+  <div class="no">8</div>
+</section>
+
+<section class="slide">
+  <h1>8. Gain and value</h1>
+  <div class="cols">
+    <div>
+      <h2>What the user gains</h2>
+      <div class="cols" style="gap:5mm;margin-bottom:5mm">
+        <div><div class="big">+17.7%</div><p class="small">relevant products in the top 10 (Recall@10 0.5198 → 0.6118)</p></div>
+        <div><div class="big">38% fewer</div><p class="small">searches with no Exact product in the top 10 (39 → 24 of 400)</p></div>
+      </div>
+      <ul>
+        <li>Better than BM25 on 276 of 400 queries, equal on 30, worse on 94.</li>
+        <li>The top 5 results are explained inline – 5 product pages the shopper does not need to open.</li>
+        <li>Explanations judged correct: <b>100%</b>; with an invented feature: <b>5%</b> (prompt v2, 20 explanations, judged by an LLM).</li>
+      </ul>
+    </div>
+    <div>
+      <h2>What it costs</h2>
+      <table>
+        <tr><th>Cost</th><th>Measured</th></tr>
+        <tr><td>LLM cost per explanation</td><td>$0.000188</td></tr>
+        <tr><td>LLM cost per search (top 5 explained)</td><td>$0.00094</td></tr>
+        <tr><td>LLM cost per 1,000 searches</td><td>$0.94</td></tr>
+        <tr><td>Retrieval + reranking cost</td><td>$0 – local open-source models</td></tr>
+        <tr><td>Added latency: retrieval + rerank</td><td>580.1 ms vs. 14.6 ms for BM25</td></tr>
+        <tr><td>Added latency: explanations (5 in parallel)</td><td>1,190 ms median</td></tr>
+      </table>
+      <div class="card" style="margin-top:5mm"><p><b>Prompt engineering:</b> correct 80% → 100%, invented feature 15% → 5% (prompt v1 → v2). Thinking mode off: 37 instead of 415 output tokens, 1.2 s instead of 2.6 s.</p></div>
+    </div>
+  </div>
+  <div class="src">results/gain_value.md · results/explanation_summary.csv · results/per_query.csv · results/thinking_trial.csv. LLM prices are the provider's peak prices (upper bound).</div>
+  <div class="no">9</div>
+</section>
+
+<section class="slide">
+  <h1>9. Limitations and future work</h1>
+  <div class="cols">
+    <div>
+      <h2>Limitations</h2>
+      <ul class="small">
+        <li><b>English only</b> – no evidence about Turkish or Spanish queries.</li>
+        <li><b>Unlabelled products count as irrelevant</b> – 29.8% of BM25's and 19.9% of the system's top-10 results had no label.</li>
+        <li><b>Small catalogue</b> – 10,063 products, exact search.</li>
+        <li><b>The reranker needs a GPU to be interactive</b> – 580 ms with a GPU, about 3.9 s on a CPU-only laptop.</li>
+        <li><b>Explanation check is small and LLM-judged</b> – 20 explanations per prompt, no human judges.</li>
+        <li><b>Untuned BM25 baseline</b> – the gains may be slightly overstated.</li>
+      </ul>
+      <h2>Future work</h2>
+      <ul class="small">
+        <li>Multilingual embedding model and reranker; spelling correction before retrieval.</li>
+        <li>Approximate index and inverted-index BM25 on the full ESCI catalogue.</li>
+        <li>Smaller or quantized reranker for CPU-only machines.</li>
+        <li>Larger explanation check with several human judges; timed user test.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Two failure examples</h2>
+      <div class="card"><p><b>"ecografo"</b> (Spanish for ultrasound scanner). 12 Exact products exist; none is in the top 50 of any retriever. The system returns EcoFlow power stations: the English embedding model matches the string, not the meaning. nDCG@10 = 0.</p></div>
+      <div class="card"><p><b>"costume for sheperds"</b> (spelling mistake). The hybrid had Exact products at ranks 3, 5 and 9; after reranking the best one was at rank 27 and the top 5 were flapper costumes. One of the 94 queries where the system is worse than BM25.</p></div>
+      <p class="small">The system found no Exact product in the top 10 for 24 of the 400 test queries (6.0%).</p>
+    </div>
+  </div>
+  <div class="src">results/failure_examples.md · results/per_query.csv</div>
+  <div class="no">10</div>
+</section>
+
+<section class="slide">
+  <h1>10. Team and roles</h1>
+  <table style="font-size:12.5pt">
+    <tr><th>Member</th><th>Role in team</th><th>Technical component owned</th><th>Report section(s)</th><th>Part in presentation / video</th></tr>
+    <tr><td>Bayram Selim Yılmaz (team leader)</td><td>Team Leader / Project Manager</td><td>LLM match explanations, prompt design, cost and latency logging</td><td>1, 6</td><td>Problem and target user; explanations and quantified gain</td></tr>
+    <tr><td>Fares Mahmoud Hafez Fares</td><td>Frontend / UI Developer</td><td>Streamlit interface, pipeline integration, README and run command</td><td>8, 9</td><td>Live demo; AI usage slide</td></tr>
+    <tr><td>Mehmet Emin Akkaya</td><td>Data Engineer</td><td>Dataset subset, cleaning, labelled test set, evaluation pipeline</td><td>5</td><td>Dataset, test set and results table</td></tr>
+    <tr><td>Enes Özbek</td><td>Model / Retrieval Engineer</td><td>TF-IDF and BM25 baseline rankers</td><td>7</td><td>TF-IDF / BM25 baseline</td></tr>
+    <tr><td>Kutay Büyükdereci</td><td>Model / Retrieval Engineer</td><td>Embedding models (three compared), FAISS vector index, semantic search</td><td>4</td><td>Architecture diagram and retrieval pipeline</td></tr>
+    <tr><td>Abdulkader Barakat</td><td>Research &amp; Literature</td><td>Hybrid search (RRF) and cross-encoder reranker</td><td>2, 3</td><td>Literature and alternatives comparison</td></tr>
+  </table>
+  <p style="margin-top:6mm">Every member owns at least one technical component. Work was done on one branch per task and merged through pull requests checked by automatic tests.</p>
+  <div class="no">11</div>
+</section>
+
+<section class="slide">
+  <h1>11. AI usage</h1>
+  <div class="cols">
+    <div>
+      <h2>Where AI tools were used</h2>
+      <table style="font-size:12.5pt">
+        <tr><th>Tool</th><th>Used for</th></tr>
+        <tr><td>Claude / Claude Code</td><td>Repository skeleton, tests and CI; first versions of the data, evaluation, BM25, RRF, reranker, explainer and Streamlit code; running the final evaluation; drafts of the report sections; report PDF and these slides</td></tr>
+        <tr><td>ChatGPT</td><td>Dense retriever and FAISS code, architecture diagram, draft of the architecture section</td></tr>
+        <tr><td>Claude (as judge)</td><td>Judged the 40 explanations of the quality check – an LLM judgement, not a human one</td></tr>
+        <tr><td>DeepSeek <code>deepseek-flash</code></td><td>Part of the product itself: generates the match explanations</td></tr>
+      </table>
+    </div>
+    <div>
+      <h2>How the output was checked</h2>
+      <ul>
+        <li>Code was read line by line by its owner and is covered by 46 automatic tests that run on every pull request.</li>
+        <li><b>Every number was measured by running our own code</b> on our own machines; none comes from an AI answer.</li>
+        <li>All six references were opened and verified on the publisher page, ACL Anthology or arXiv.</li>
+        <li>Report text was compared with the result files after the final run.</li>
+      </ul>
+      <div class="card"><p>Full table with every use, the responsible member and the check: <code>docs/ai_usage.md</code> and report section 9.3.</p></div>
+    </div>
+  </div>
+  <div class="no">12</div>
+</section>
+
+<section class="slide title">
+  <h1>Thank you</h1>
+  <p style="font-size:18pt">Repository: https://github.com/bsyilmaz/shopsense</p>
+  <p style="font-size:15pt;margin-top:8mm">nDCG@10 0.6069 → 0.7109 (+17.1%) over BM25 · $0.94 per 1,000 explained searches · runs on one laptop</p>
+  <p style="font-size:13pt;color:#5b6770;margin-top:6mm">Group 9 · techstars</p>
+</section>
+
+</body>
+</html>

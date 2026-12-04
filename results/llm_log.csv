@@ -1,0 +1,191 @@
+timestamp,query,model,prompt_version,ok,tokens_in,tokens_out,latency_ms,cost_usd,grounded
+2026-11-30 15:16:08,dvd player with hdmi input,deepseek-flash,v1,True,147,57,3682.9,0.0001125,1.0
+2026-11-30 15:16:09,dvd player with hdmi input,deepseek-flash,v2,True,277,41,1222.2,0.0001323,1.0
+2026-11-30 15:16:11,shelf containers,deepseek-flash,v1,True,231,44,1523.1,0.0001221,0.333
+2026-11-30 15:16:12,shelf containers,deepseek-flash,v2,True,360,30,1009.8,0.000144,0.0
+2026-11-30 15:16:13,rough wood slide round,deepseek-flash,v1,True,219,55,1327.3,0.0001317,1.0
+2026-11-30 15:16:14,rough wood slide round,deepseek-flash,v2,True,348,36,934.6,0.0001476,1.0
+2026-11-30 15:16:15,frisbees,deepseek-flash,v1,True,178,44,843.8,0.0001062,0.0
+2026-11-30 15:16:16,frisbees,deepseek-flash,v2,True,307,33,1183.5,0.0001317,0.0
+2026-11-30 15:16:18,tutu supplies,deepseek-flash,v1,True,187,72,1706.9,0.0001425,1.0
+2026-11-30 15:16:19,tutu supplies,deepseek-flash,v2,True,316,32,1086.0,0.0001332,1.0
+2026-11-30 15:16:20,1 fancy box without lids,deepseek-flash,v1,True,537,45,1093.9,0.0002151,1.0
+2026-11-30 15:16:21,1 fancy box without lids,deepseek-flash,v2,True,667,42,1183.1,0.0002505,0.5
+2026-11-30 15:16:22,scobuty hair scissors,deepseek-flash,v1,True,340,61,1067.9,0.0001752,1.0
+2026-11-30 15:16:23,scobuty hair scissors,deepseek-flash,v2,True,469,41,846.7,0.0001899,1.0
+2026-11-30 15:16:25,cocodrilo de juguete,deepseek-flash,v1,True,305,72,1474.2,0.0001779,0.8
+2026-11-30 15:16:26,cocodrilo de juguete,deepseek-flash,v2,True,435,41,1059.0,0.0001797,0.0
+2026-11-30 15:16:27,+outside weather station and not digital,deepseek-flash,v1,True,540,46,780.1,0.0002172,1.0
+2026-11-30 15:16:27,+outside weather station and not digital,deepseek-flash,v2,True,669,40,872.5,0.0002487,1.0
+2026-11-30 15:16:29,benchmade pocket knife replacement screws,deepseek-flash,v1,True,138,54,1315.6,0.0001062,1.0
+2026-11-30 15:16:30,benchmade pocket knife replacement screws,deepseek-flash,v2,True,267,39,1013.2,0.0001269,1.0
+2026-11-30 15:16:31,extra large receiving blankets,deepseek-flash,v1,True,167,53,1255.4,0.0001137,1.0
+2026-11-30 15:16:32,extra large receiving blankets,deepseek-flash,v2,True,296,38,754.3,0.0001344,1.0
+2026-11-30 15:16:33,phone cases iphone 7,deepseek-flash,v1,True,555,74,1538.2,0.0002553,1.0
+2026-11-30 15:16:34,phone cases iphone 7,deepseek-flash,v2,True,684,36,744.8,0.0002484,1.0
+2026-11-30 15:16:35,$50 gifts for men,deepseek-flash,v1,True,264,71,1251.4,0.0001644,1.0
+2026-11-30 15:16:37,$50 gifts for men,deepseek-flash,v2,True,393,43,1179.7,0.0001695,1.0
+2026-11-30 15:16:38,adidas ultraboost 20 men,deepseek-flash,v1,True,156,53,1205.2,0.0001104,1.0
+2026-11-30 15:16:39,adidas ultraboost 20 men,deepseek-flash,v2,True,285,41,1095.0,0.0001347,1.0
+2026-11-30 15:16:40,phone cases iphone 7,deepseek-flash,v1,True,588,62,1212.6,0.0002508,1.0
+2026-11-30 15:16:41,phone cases iphone 7,deepseek-flash,v2,True,717,37,807.5,0.0002595,1.0
+2026-11-30 15:16:42,blue camo ribbon,deepseek-flash,v1,True,173,41,825.1,0.0001011,1.0
+2026-11-30 15:16:42,blue camo ribbon,deepseek-flash,v2,True,302,36,756.9,0.0001338,1.0
+2026-11-30 15:16:43,scobuty hair scissors,deepseek-flash,v1,True,506,61,1028.7,0.000225,1.0
+2026-11-30 15:16:45,scobuty hair scissors,deepseek-flash,v2,True,636,37,1169.9,0.0002352,1.0
+2026-11-30 15:16:46,scobuty hair scissors,deepseek-flash,v1,True,318,70,1256.7,0.0001794,1.0
+2026-11-30 15:16:47,scobuty hair scissors,deepseek-flash,v2,True,447,41,1223.9,0.0001833,1.0
+2026-11-30 15:16:48,big&j deer attractant,deepseek-flash,v1,True,157,45,1145.3,0.0001011,1.0
+2026-11-30 15:16:49,big&j deer attractant,deepseek-flash,v2,True,286,37,810.3,0.0001302,1.0
+2026-11-30 15:16:50,no sulfate keratin shampoo,deepseek-flash,v1,True,441,59,1337.8,0.0002031,1.0
+2026-11-30 15:16:51,no sulfate keratin shampoo,deepseek-flash,v2,True,571,35,913.3,0.0002133,1.0
+2026-11-30 16:47:45,kind is the new classy,deepseek-flash,v2,True,591,36,3052.2,0.0002205,1.0
+2026-11-30 16:47:45,kind is the new classy,deepseek-flash,v2,True,474,45,3127.3,0.0001962,1.0
+2026-11-30 16:47:45,kind is the new classy,deepseek-flash,v2,True,604,42,3229.3,0.0002316,1.0
+2026-11-30 16:47:45,kind is the new classy,deepseek-flash,v2,True,273,34,3294.7,0.0001227,1.0
+2026-11-30 16:47:45,kind is the new classy,deepseek-flash,v2,True,559,38,3321.0,0.0002133,1.0
+2026-11-30 16:47:47,pocket planner without dates,deepseek-flash,v2,True,446,40,753.1,0.0001818,1.0
+2026-11-30 16:47:47,pocket planner without dates,deepseek-flash,v2,True,625,44,761.9,0.0002403,1.0
+2026-11-30 16:47:47,pocket planner without dates,deepseek-flash,v2,True,738,42,814.6,0.0002718,1.0
+2026-11-30 16:47:47,pocket planner without dates,deepseek-flash,v2,True,473,40,841.3,0.0001899,1.0
+2026-11-30 16:47:47,pocket planner without dates,deepseek-flash,v2,True,491,39,1008.9,0.0001941,1.0
+2026-11-30 16:47:48,acrylic nail polish,deepseek-flash,v2,True,440,35,763.6,0.000174,1.0
+2026-11-30 16:47:49,acrylic nail polish,deepseek-flash,v2,True,377,35,842.8,0.0001551,1.0
+2026-11-30 16:47:49,acrylic nail polish,deepseek-flash,v2,True,612,36,932.4,0.0002268,1.0
+2026-11-30 16:47:49,acrylic nail polish,deepseek-flash,v2,True,738,36,1123.6,0.0002646,1.0
+2026-11-30 16:47:49,acrylic nail polish,deepseek-flash,v2,True,708,40,1175.1,0.0002604,1.0
+2026-11-30 16:47:50,kindle not ad supported,deepseek-flash,v2,True,382,38,715.1,0.0001602,1.0
+2026-11-30 16:47:50,kindle not ad supported,deepseek-flash,v2,True,352,39,760.3,0.0001524,1.0
+2026-11-30 16:47:50,kindle not ad supported,deepseek-flash,v2,True,408,37,781.9,0.0001668,1.0
+2026-11-30 16:47:50,kindle not ad supported,deepseek-flash,v2,True,386,37,780.6,0.0001602,1.0
+2026-11-30 16:47:51,kindle not ad supported,deepseek-flash,v2,True,363,35,1100.9,0.0001509,1.0
+2026-11-30 16:47:52,clayco case for iphone 8 plus,deepseek-flash,v2,True,519,49,806.9,0.0002145,1.0
+2026-11-30 16:47:52,clayco case for iphone 8 plus,deepseek-flash,v2,True,386,46,835.6,0.000171,1.0
+2026-11-30 16:47:52,clayco case for iphone 8 plus,deepseek-flash,v2,True,374,42,906.4,0.0001626,1.0
+2026-11-30 16:47:52,clayco case for iphone 8 plus,deepseek-flash,v2,True,415,40,931.0,0.0001725,1.0
+2026-11-30 16:47:52,clayco case for iphone 8 plus,deepseek-flash,v2,True,516,42,978.5,0.0002052,1.0
+2026-11-30 16:47:54,chery brown,deepseek-flash,v2,True,344,30,1032.8,0.0001392,1.0
+2026-11-30 16:47:54,chery brown,deepseek-flash,v2,True,286,33,1039.0,0.0001254,1.0
+2026-11-30 16:47:54,chery brown,deepseek-flash,v2,True,689,35,1033.9,0.0002487,0.0
+2026-11-30 16:47:54,chery brown,deepseek-flash,v2,True,339,32,1043.3,0.0001401,1.0
+2026-11-30 16:47:54,chery brown,deepseek-flash,v2,True,335,34,1285.4,0.0001413,1.0
+2026-11-30 16:47:55,small christmas goodie boxes bulk,deepseek-flash,v2,True,562,44,892.8,0.0002214,1.0
+2026-11-30 16:47:55,small christmas goodie boxes bulk,deepseek-flash,v2,True,596,42,897.7,0.0002292,1.0
+2026-11-30 16:47:55,small christmas goodie boxes bulk,deepseek-flash,v2,True,477,44,946.1,0.0001959,1.0
+2026-11-30 16:47:56,small christmas goodie boxes bulk,deepseek-flash,v2,True,474,44,1070.1,0.000195,1.0
+2026-11-30 16:47:56,small christmas goodie boxes bulk,deepseek-flash,v2,True,369,43,1067.7,0.0001623,0.5
+2026-11-30 16:47:57,coffin purse,deepseek-flash,v2,True,333,31,699.3,0.0001371,1.0
+2026-11-30 16:47:57,coffin purse,deepseek-flash,v2,True,418,29,825.5,0.0001602,1.0
+2026-11-30 16:47:57,coffin purse,deepseek-flash,v2,True,259,30,1107.3,0.0001137,1.0
+2026-11-30 16:47:57,coffin purse,deepseek-flash,v2,True,258,31,1117.0,0.0001146,1.0
+2026-11-30 16:47:57,coffin purse,deepseek-flash,v2,True,385,39,1148.1,0.0001623,1.0
+2026-11-30 16:47:58,orange textured paint,deepseek-flash,v2,True,288,35,698.2,0.0001284,1.0
+2026-11-30 16:47:58,orange textured paint,deepseek-flash,v2,True,366,36,701.9,0.000153,1.0
+2026-11-30 16:47:58,orange textured paint,deepseek-flash,v2,True,324,33,707.9,0.0001368,1.0
+2026-11-30 16:47:59,orange textured paint,deepseek-flash,v2,True,345,36,822.5,0.0001467,0.5
+2026-11-30 16:47:59,orange textured paint,deepseek-flash,v2,True,344,36,880.9,0.0001464,0.5
+2026-11-30 16:48:00,electric guitar without amp,deepseek-flash,v2,True,670,38,843.0,0.0002466,1.0
+2026-11-30 16:48:00,electric guitar without amp,deepseek-flash,v2,True,555,41,879.6,0.0002157,1.0
+2026-11-30 16:48:00,electric guitar without amp,deepseek-flash,v2,True,682,38,922.2,0.0002502,1.0
+2026-11-30 16:48:00,electric guitar without amp,deepseek-flash,v2,True,679,37,943.9,0.0002481,1.0
+2026-11-30 16:48:01,electric guitar without amp,deepseek-flash,v2,True,489,42,1415.1,0.0001971,1.0
+2026-11-30 16:48:02,10 in tablets,deepseek-flash,v2,True,448,41,754.0,0.0001836,1.0
+2026-11-30 16:48:02,10 in tablets,deepseek-flash,v2,True,744,36,918.4,0.0002664,1.0
+2026-11-30 16:48:02,10 in tablets,deepseek-flash,v2,True,691,36,965.6,0.0002505,1.0
+2026-11-30 16:48:02,10 in tablets,deepseek-flash,v2,True,495,31,981.2,0.0001857,1.0
+2026-11-30 16:48:02,10 in tablets,deepseek-flash,v2,True,370,38,1000.7,0.0001566,1.0
+2026-11-30 16:48:04,toyota camry le 09 monroe shocks front,deepseek-flash,v2,True,681,61,841.7,0.0002775,1.0
+2026-11-30 16:48:04,toyota camry le 09 monroe shocks front,deepseek-flash,v2,True,691,53,876.3,0.0002709,0.75
+2026-11-30 16:48:04,toyota camry le 09 monroe shocks front,deepseek-flash,v2,True,376,50,960.5,0.0001728,0.8
+2026-11-30 16:48:04,toyota camry le 09 monroe shocks front,deepseek-flash,v2,True,305,56,1010.2,0.0001587,0.75
+2026-11-30 16:48:04,toyota camry le 09 monroe shocks front,deepseek-flash,v2,True,338,52,1101.1,0.0001638,1.0
+2026-11-30 16:48:05,best vitamins for women 30,deepseek-flash,v2,True,453,44,810.4,0.0001887,1.0
+2026-11-30 16:48:06,best vitamins for women 30,deepseek-flash,v2,True,435,44,1155.8,0.0001833,1.0
+2026-11-30 16:48:06,best vitamins for women 30,deepseek-flash,v2,True,439,44,1154.9,0.0001845,1.0
+2026-11-30 16:48:06,best vitamins for women 30,deepseek-flash,v2,True,713,47,1190.7,0.0002703,1.0
+2026-11-30 16:48:06,best vitamins for women 30,deepseek-flash,v2,True,580,46,1264.7,0.0002292,1.0
+2026-11-30 16:48:07,boys wallet,deepseek-flash,v2,True,252,34,866.2,0.0001164,1.0
+2026-11-30 16:48:07,boys wallet,deepseek-flash,v2,True,267,35,865.0,0.0001221,0.5
+2026-11-30 16:48:07,boys wallet,deepseek-flash,v2,True,565,28,863.9,0.0002031,1.0
+2026-11-30 16:48:07,boys wallet,deepseek-flash,v2,True,277,32,902.2,0.0001215,1.0
+2026-11-30 16:48:07,boys wallet,deepseek-flash,v2,True,567,29,1148.7,0.0002049,1.0
+2026-11-30 16:48:09,entertainment stand for tv up to 90,deepseek-flash,v2,True,348,45,1159.8,0.0001584,1.0
+2026-11-30 16:48:09,entertainment stand for tv up to 90,deepseek-flash,v2,True,492,44,1156.9,0.0002004,1.0
+2026-11-30 16:48:09,entertainment stand for tv up to 90,deepseek-flash,v2,True,467,46,1162.9,0.0001953,1.0
+2026-11-30 16:48:09,entertainment stand for tv up to 90,deepseek-flash,v2,True,512,43,1172.7,0.0002052,1.0
+2026-11-30 16:48:09,entertainment stand for tv up to 90,deepseek-flash,v2,True,510,44,1183.3,0.0002058,1.0
+2026-11-30 16:48:10,anjou coconut oil,deepseek-flash,v2,True,490,35,721.1,0.000189,1.0
+2026-11-30 16:48:10,anjou coconut oil,deepseek-flash,v2,True,445,37,758.9,0.0001779,1.0
+2026-11-30 16:48:10,anjou coconut oil,deepseek-flash,v2,True,519,35,768.7,0.0001977,1.0
+2026-11-30 16:48:11,anjou coconut oil,deepseek-flash,v2,True,396,38,1171.3,0.0001644,1.0
+2026-11-30 16:48:11,anjou coconut oil,deepseek-flash,v2,True,427,36,1411.2,0.0001713,1.0
+2026-11-30 16:48:13,plastic whisk,deepseek-flash,v2,True,490,33,946.2,0.0001866,1.0
+2026-11-30 16:48:13,plastic whisk,deepseek-flash,v2,True,390,33,1081.8,0.0001566,1.0
+2026-11-30 16:48:13,plastic whisk,deepseek-flash,v2,True,476,33,1097.3,0.0001824,1.0
+2026-11-30 16:48:13,plastic whisk,deepseek-flash,v2,True,340,31,1150.2,0.0001392,1.0
+2026-11-30 16:48:13,plastic whisk,deepseek-flash,v2,True,297,31,1201.1,0.0001263,1.0
+2026-11-30 16:48:14,visa gift card 200,deepseek-flash,v2,True,558,35,739.0,0.0002094,1.0
+2026-11-30 16:48:14,visa gift card 200,deepseek-flash,v2,True,478,38,1043.5,0.000189,1.0
+2026-11-30 16:48:14,visa gift card 200,deepseek-flash,v2,True,441,36,1121.4,0.0001755,1.0
+2026-11-30 16:48:14,visa gift card 200,deepseek-flash,v2,True,478,39,1129.3,0.0001902,1.0
+2026-11-30 16:48:15,visa gift card 200,deepseek-flash,v2,True,317,38,1317.6,0.0001407,1.0
+2026-11-30 16:48:16,magic botanical hair dressing,deepseek-flash,v2,True,521,39,1184.2,0.0002031,1.0
+2026-11-30 16:48:16,magic botanical hair dressing,deepseek-flash,v2,True,261,35,1186.4,0.0001203,1.0
+2026-11-30 16:48:16,magic botanical hair dressing,deepseek-flash,v2,True,546,41,1198.1,0.000213,1.0
+2026-11-30 16:48:17,magic botanical hair dressing,deepseek-flash,v2,True,534,43,1240.8,0.0002118,0.5
+2026-11-30 16:48:17,magic botanical hair dressing,deepseek-flash,v2,True,366,39,1333.7,0.0001566,1.0
+2026-11-30 16:48:18,white wide mouse pad,deepseek-flash,v2,True,567,35,1011.3,0.0002121,1.0
+2026-11-30 16:48:18,white wide mouse pad,deepseek-flash,v2,True,594,39,1015.2,0.000225,1.0
+2026-11-30 16:48:18,white wide mouse pad,deepseek-flash,v2,True,389,38,1219.3,0.0001623,1.0
+2026-11-30 16:48:18,white wide mouse pad,deepseek-flash,v2,True,497,38,1213.6,0.0001947,0.667
+2026-11-30 16:48:18,white wide mouse pad,deepseek-flash,v2,True,352,34,1222.4,0.0001464,1.0
+2026-11-30 16:48:20,canon 5d mark iv,deepseek-flash,v2,True,740,40,768.8,0.00027,1.0
+2026-11-30 16:48:20,canon 5d mark iv,deepseek-flash,v2,True,409,39,773.9,0.0001695,1.0
+2026-11-30 16:48:20,canon 5d mark iv,deepseek-flash,v2,True,267,38,778.7,0.0001257,1.0
+2026-11-30 16:48:20,canon 5d mark iv,deepseek-flash,v2,True,292,40,908.8,0.0001356,1.0
+2026-11-30 16:48:20,canon 5d mark iv,deepseek-flash,v2,True,464,43,943.6,0.0001908,1.0
+2026-11-30 16:48:21,11/4 leather belt without buckle,deepseek-flash,v2,True,447,49,845.3,0.0001929,1.0
+2026-11-30 16:48:21,11/4 leather belt without buckle,deepseek-flash,v2,True,415,51,855.6,0.0001857,1.0
+2026-11-30 16:48:21,11/4 leather belt without buckle,deepseek-flash,v2,True,401,43,903.4,0.0001719,1.0
+2026-11-30 16:48:22,11/4 leather belt without buckle,deepseek-flash,v2,True,697,47,1189.0,0.0002655,1.0
+2026-11-30 16:48:22,11/4 leather belt without buckle,deepseek-flash,v2,True,621,42,1376.5,0.0002367,1.0
+2026-11-30 16:48:23,womens faith tee shirt,deepseek-flash,v2,True,417,34,829.4,0.0001659,1.0
+2026-11-30 16:48:23,womens faith tee shirt,deepseek-flash,v2,True,469,36,864.9,0.0001839,1.0
+2026-11-30 16:48:23,womens faith tee shirt,deepseek-flash,v2,True,306,35,944.5,0.0001338,1.0
+2026-11-30 16:48:23,womens faith tee shirt,deepseek-flash,v2,True,562,36,976.0,0.0002118,1.0
+2026-11-30 16:48:24,womens faith tee shirt,deepseek-flash,v2,True,422,34,1247.6,0.0001674,1.0
+2026-11-30 16:48:25,otoscopes for nurses,deepseek-flash,v2,True,500,34,723.8,0.0001908,1.0
+2026-11-30 16:48:25,otoscopes for nurses,deepseek-flash,v2,True,614,34,866.8,0.000225,1.0
+2026-11-30 16:48:25,otoscopes for nurses,deepseek-flash,v2,True,653,34,1091.4,0.0002367,1.0
+2026-11-30 16:48:25,otoscopes for nurses,deepseek-flash,v2,True,281,36,1107.3,0.0001275,1.0
+2026-11-30 16:48:25,otoscopes for nurses,deepseek-flash,v2,True,656,36,1101.7,0.00024,1.0
+2026-11-30 16:48:27,''i am here for a good time not a log time'' sticker,deepseek-flash,v2,True,334,38,881.5,0.0001458,0.0
+2026-11-30 16:48:27,''i am here for a good time not a log time'' sticker,deepseek-flash,v2,True,285,38,1011.8,0.0001311,1.0
+2026-11-30 16:48:27,''i am here for a good time not a log time'' sticker,deepseek-flash,v2,True,300,39,1067.7,0.0001368,1.0
+2026-11-30 16:48:27,''i am here for a good time not a log time'' sticker,deepseek-flash,v2,True,302,39,1169.6,0.0001374,0.5
+2026-11-30 16:48:28,''i am here for a good time not a log time'' sticker,deepseek-flash,v2,True,369,40,1940.1,0.0001587,0.5
+2026-11-30 16:48:29,wood small box with drawers,deepseek-flash,v2,True,372,44,934.5,0.0001644,1.0
+2026-11-30 16:48:30,wood small box with drawers,deepseek-flash,v2,True,687,38,963.9,0.0002517,1.0
+2026-11-30 16:48:30,wood small box with drawers,deepseek-flash,v2,True,539,39,1002.8,0.0002085,1.0
+2026-11-30 16:48:30,wood small box with drawers,deepseek-flash,v2,True,327,37,1083.1,0.0001425,1.0
+2026-11-30 16:48:30,wood small box with drawers,deepseek-flash,v2,True,531,40,1485.6,0.0002073,1.0
+2026-11-30 16:48:32,diaper organizer without handles,deepseek-flash,v2,True,569,35,771.3,0.0002127,1.0
+2026-11-30 16:48:32,diaper organizer without handles,deepseek-flash,v2,True,537,37,792.3,0.0002055,1.0
+2026-11-30 16:48:32,diaper organizer without handles,deepseek-flash,v2,True,495,36,813.8,0.0001917,1.0
+2026-11-30 16:48:32,diaper organizer without handles,deepseek-flash,v2,True,713,40,954.7,0.0002619,1.0
+2026-11-30 16:48:32,diaper organizer without handles,deepseek-flash,v2,True,663,35,1004.8,0.0002409,1.0
+2026-11-30 16:48:33,linen curtains 120 inches long 2 panels,deepseek-flash,v2,True,493,48,797.9,0.0002055,1.0
+2026-11-30 16:48:33,linen curtains 120 inches long 2 panels,deepseek-flash,v2,True,703,47,792.4,0.0002673,1.0
+2026-11-30 16:48:33,linen curtains 120 inches long 2 panels,deepseek-flash,v2,True,676,39,942.6,0.0002496,1.0
+2026-11-30 16:48:33,linen curtains 120 inches long 2 panels,deepseek-flash,v2,True,656,46,1015.6,0.000252,1.0
+2026-11-30 16:48:33,linen curtains 120 inches long 2 panels,deepseek-flash,v2,True,698,48,1054.2,0.000267,1.0
+2026-11-30 16:48:35,novacide,deepseek-flash,v2,True,676,33,884.8,0.0002424,1.0
+2026-11-30 16:48:35,novacide,deepseek-flash,v2,True,456,38,895.2,0.0001824,1.0
+2026-11-30 16:48:35,novacide,deepseek-flash,v2,True,339,34,896.2,0.0001425,1.0
+2026-11-30 16:48:35,novacide,deepseek-flash,v2,True,706,39,1071.8,0.0002586,1.0
+2026-11-30 16:48:35,novacide,deepseek-flash,v2,True,355,36,1121.6,0.0001497,1.0
+2026-11-30 16:48:37,cute winter shirts,deepseek-flash,v2,True,468,38,973.4,0.000186,1.0
+2026-11-30 16:48:37,cute winter shirts,deepseek-flash,v2,True,416,40,1015.9,0.0001728,1.0
+2026-11-30 16:48:37,cute winter shirts,deepseek-flash,v2,True,605,39,1097.9,0.0002283,1.0
+2026-11-30 16:48:37,cute winter shirts,deepseek-flash,v2,True,577,41,1347.7,0.0002223,1.0
+2026-11-30 16:48:37,cute winter shirts,deepseek-flash,v2,True,521,42,1576.7,0.0002067,1.0

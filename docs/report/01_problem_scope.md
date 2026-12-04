@@ -1,6 +1,6 @@
 # 1. Problem and Scope
 
-*Author: Bayram Selim Yılmaz · Draft – values in [brackets] are filled in after the final run.*
+*Author: Bayram Selim Yılmaz.*
 
 ## The problem
 
@@ -38,23 +38,32 @@ Given a free-text query, ShopSense returns the top-10 products from a catalogue 
 
 **In scope**
 - Data: a fixed subset of the Amazon Shopping Queries Dataset (ESCI), US/English –
-  [10,063] products, [500] queries with human relevance labels (Exact / Substitute / Complement / Irrelevant),
-  split into a development set (tuning) and a test set (all reported numbers).
-- Five ranking methods compared on the same test set: TF-IDF, BM25, dense, hybrid, hybrid + reranker.
+  10,063 products and 500 queries with human relevance labels (Exact / Substitute / Complement /
+  Irrelevant), split into a development set (100 queries, tuning) and a test set (400 queries, all
+  reported numbers).
+- Five ranking methods compared on the same test set: TF-IDF, BM25, dense, hybrid, hybrid + reranker
+  (plus two further embedding models as comparison rows).
 - LLM explanations for the top-5 results, with measured correctness, cost and latency.
 
 **Out of scope**
 - Personalisation, user history, prices and stock; live catalogue updates.
-- Languages other than English for evaluation (Turkish queries are only tried in the demo).
+- Languages other than English (section 7 shows a Spanish query as a failure example).
 - Training or fine-tuning our own models – we use pre-trained open-source models and a commercial LLM API.
 
 ## What success looks like
 
-Targets were fixed **before** the final experiments; section 5 and 6 report whether they were met.
+The targets were written down in the first draft of this section (24 November), before the final
+run of 30 November. Sections 5 and 6 give the details behind each result.
 
-| Goal | Measure (test set) | Target |
-|---|---|---|
-| Better ranking than keyword search | Recall@10, MRR, nDCG@10 of the final system vs. BM25 | [≥ 10%] relative improvement in nDCG@10 |
-| Fast enough for interactive use | median end-to-end latency per search (retrieval + rerank) | [< 1 s] on a laptop CPU |
-| Trustworthy explanations | share of explanations judged correct; share with an invented feature | [≥ 80%] correct, [≤ 10%] invented |
-| Affordable | LLM cost per search with top-5 explained | [< $0.001] |
+| Goal | Measure (test set) | Target | Result | Met? |
+|---|---|---|---|---|
+| Better ranking than keyword search | nDCG@10 of the final system vs. BM25 | ≥ 10% relative improvement | +17.1% (0.6069 → 0.7109) | Yes |
+| Fast enough for interactive use | median latency per search (retrieval + rerank) | < 1 s | 580 ms on a laptop with a GPU | Yes, with a GPU (see below) |
+| Trustworthy explanations | share of explanations judged correct / with an invented feature | ≥ 80% correct, ≤ 10% invented | 100% correct, 5% invented (20 explanations) | Yes, on a small sample |
+| Affordable | LLM cost per search with top-5 explained | < $0.001 | $0.00094 | Yes |
+
+Two honest qualifications. The latency target is met on our evaluation machine, which has a GPU; on a
+CPU-only laptop the reranker alone took a median of about 3.9 s per query in our development
+measurements (section 3.3), so there the target is met only without the reranker. The explanation
+result comes from 20 explanations judged by an LLM (Claude) rather than by a panel of people
+(section 6.3), so it is an indication, not a precise rate.
