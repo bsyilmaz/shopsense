@@ -1,7 +1,7 @@
 # 5. Implementation and Results
 
-*Author: Mehmet Emin Akkaya · Values in [brackets] are filled in from the final run
-(`scripts/final_run.ps1` → `results/results.csv`, `results/env.txt`). Do not type numbers from anywhere else.*
+*Author: Mehmet Emin Akkaya. Every number comes from our own final run of 30 November 2026
+(`results/data_summary.txt`, `results/results.csv`, `results/per_query.csv`, `results/env.txt`).*
 
 ## 5.1 Data
 
@@ -10,7 +10,7 @@ Apache License 2.0). Each row pairs a real Amazon search query with a product, l
 annotators as **Exact** (the product is what was asked for), **Substitute** (it could replace it),
 **Complement** (it goes with it) or **Irrelevant**. We map the labels to grades 3 / 2 / 1 / 0.
 
-**Subset.** Indexing every product with an embedding model on a laptop CPU must take minutes, not
+**Subset.** Indexing every product with an embedding model on a laptop must take minutes, not
 hours, so we build a fixed subset (`python -m src.data.prepare_esci`, seed 42):
 
 1. Keep US (English) rows of the ESCI "small version" in its `test` split.
@@ -92,25 +92,47 @@ Test split, 400 queries, 10,063 products (`results/results.csv`).
 
 | Method | Recall@10 | Recall@50 | MRR | nDCG@10 | Median latency (ms) | p95 latency (ms) |
 |---|---|---|---|---|---|---|
-| TF-IDF | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| BM25 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| Dense (bge-small-en-v1.5) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| Dense (all-MiniLM-L6-v2) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| Dense (paraphrase-multilingual-MiniLM-L12-v2) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| Hybrid (BM25 + Dense) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| Hybrid + reranker | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| TF-IDF | 0.4892 | 0.7833 | 0.6582 | 0.5777 | 17.3 | 19.5 |
+| BM25 | 0.5198 | 0.7914 | 0.6571 | 0.6069 | 14.6 | 26.8 |
+| Dense (bge-small-en-v1.5) | 0.5821 | 0.8712 | 0.7340 | 0.6805 | 22.3 | 26.9 |
+| Dense (all-MiniLM-L6-v2) | 0.5244 | 0.8192 | 0.6808 | 0.6265 | 13.7 | 18.0 |
+| Dense (paraphrase-multilingual-MiniLM-L12-v2) | 0.4051 | 0.7070 | 0.5819 | 0.4979 | 21.6 | 28.0 |
+| Hybrid (BM25 + Dense) | 0.5730 | **0.8743** | 0.7150 | 0.6646 | 37.7 | 51.2 |
+| **Hybrid + reranker** | **0.6118** | **0.8743** | **0.7793** | **0.7109** | 580.1 | 696.5 |
 
-[Two or three sentences on what the table shows, written after the final run: which method is best on
-nDCG@10, how much the hybrid and the reranker add over BM25, and what the reranker costs in latency.]
+**What the table shows.**
 
-**Targets from section 1.** nDCG@10 of the final system (hybrid + reranker) vs. BM25: [+X %] relative
-(target [≥ 10 %]) → [met / not met]. Median retrieval + rerank latency: [X ms] (target [< 1 s]) →
-[met / not met]. The explanation and cost targets are reported in section 6.
+- **Hybrid + reranker is the best method on every quality metric.** Against BM25 it improves
+  nDCG@10 from 0.6069 to 0.7109 (+17.1% relative), Recall@10 from 0.5198 to 0.6118 (+17.7%) and MRR
+  from 0.6571 to 0.7793 (+18.6%). Per query, it has a higher nDCG@10 than BM25 on 276 of the 400 test
+  queries, the same on 30 and a lower one on 94 (`results/per_query.csv`).
+- **Dense retrieval alone already beats both keyword methods** (nDCG@10 0.6805), and the model
+  chosen on the development split (bge-small) is also the best of the three on the test split.
+- **The hybrid alone is slightly worse than dense alone in the top 10** (nDCG@10 0.6646 vs. 0.6805):
+  it has a higher nDCG@10 than dense on 167 queries and a lower one on 193. We did not expect this.
+  Its benefit is at depth: it has the highest Recall@50 (0.8743), so it hands the reranker the most
+  complete candidate list, and the reranker then turns that into the best top 10.
+- **The reranker is the expensive step.** It raises the median latency from 37.7 ms to 580.1 ms per
+  query on our machine. The share of queries with no Exact product in the top 10 falls from 39 of
+  400 (BM25) to 24 of 400.
+- The multilingual model is the weakest on this English data, below even TF-IDF.
 
-**Hardware** (`results/env.txt`): [CPU], [RAM], GPU: not used, [OS], Python [ ], torch [ ], date of
-the run [ ]. Latency depends on this machine and was measured on one laptop only.
+**Targets from section 1.** nDCG@10 of the final system (hybrid + reranker) vs. BM25: +17.1% relative
+(target ≥ 10%) → met. Median retrieval + rerank latency: 580 ms (target < 1 s) → met on this machine,
+which has a GPU; section 3.3 gives the CPU-only figure. The explanation and cost targets are reported
+in section 6.
+
+**Hardware** (`results/env.txt`): laptop with an Intel Core i7-10750H (6 cores, 12 threads), 31.8 GB
+RAM and an NVIDIA GeForce RTX 3070 Laptop GPU (8 GB); Windows 11, Python 3.12.10, torch 2.15.0+cu132;
+run of 30 November 2026. The embedding model and the cross-encoder ran on the GPU; TF-IDF, BM25, FAISS
+and the fusion ran on the CPU. Latency depends on this machine and was measured on one laptop only.
+The quality metrics do not depend on the hardware: the development-split values of this run are
+identical to the ones team members measured earlier on CPU-only laptops.
 
 ## 5.6 How to reproduce
+
+`scripts/final_run.ps1` runs these steps in order, followed by the failure examples and the
+explanation check.
 
 ```
 python -m src.data.prepare_esci          # data subset → data/*.parquet, results/data_summary.txt
@@ -118,6 +140,3 @@ python -m pytest -q                      # tests
 python -m src.eval.run_eval              # results/results.csv, per_query.csv, env.txt (test split)
 python -m src.eval.run_eval --split dev  # tuning numbers (not reported as final results)
 ```
-
-`scripts/final_run.ps1` runs these steps in order, followed by the failure examples and the
-explanation check.

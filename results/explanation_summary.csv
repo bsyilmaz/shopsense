@@ -1,0 +1,3 @@
+version,n,pct_correct,pct_partial,pct_wrong,pct_invented_feature,mean_grounded_auto,median_latency_ms,mean_cost_usd
+v1,20.0,80.0,20.0,0.0,15.0,0.9066,1253.4,0.0002
+v2,20.0,100.0,0.0,0.0,5.0,0.825,1011.5,0.0002
