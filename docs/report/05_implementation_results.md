@@ -1,7 +1,6 @@
 # 5. Implementation and Results
 
-*Author: Mehmet Emin Akkaya · Values in [brackets] are filled in from the final run
-(`scripts/final_run.ps1` → `results/results.csv`, `results/env.txt`). Do not type numbers from anywhere else.*
+*Author: Mehmet Emin Akkaya · Every measured value in this section comes from the final run of 2026-12-04 (`results/results.csv`, `results/results_dev.csv`, `results/env.txt`, `results/data_summary.txt`). No number is typed from anywhere else.*
 
 ## 5.1 Data
 
@@ -92,23 +91,33 @@ Test split, 400 queries, 10,063 products (`results/results.csv`).
 
 | Method | Recall@10 | Recall@50 | MRR | nDCG@10 | Median latency (ms) | p95 latency (ms) |
 |---|---|---|---|---|---|---|
-| TF-IDF | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| BM25 | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| Dense (bge-small-en-v1.5) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| Dense (all-MiniLM-L6-v2) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| Dense (paraphrase-multilingual-MiniLM-L12-v2) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| Hybrid (BM25 + Dense) | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
-| Hybrid + reranker | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| TF-IDF | 0.4892 | 0.7833 | 0.6582 | 0.5777 | 12.9 | 20.0 |
+| BM25 | 0.5198 | 0.7914 | 0.6571 | 0.6069 | 13.3 | 24.8 |
+| Dense (bge-small-en-v1.5) | 0.5821 | 0.8712 | 0.7340 | 0.6805 | 20.4 | 35.4 |
+| Dense (all-MiniLM-L6-v2) | 0.5244 | 0.8192 | 0.6808 | 0.6265 | 8.6 | 10.8 |
+| Dense (paraphrase-multilingual-MiniLM-L12-v2) | 0.4051 | 0.7070 | 0.5819 | 0.4979 | 15.2 | 17.4 |
+| Hybrid (BM25 + Dense) | 0.5730 | 0.8743 | 0.7150 | 0.6646 | 33.9 | 52.3 |
+| Hybrid + reranker | **0.6118** | **0.8743** | **0.7793** | **0.7109** | 2560.8 | 3715.2 |
 
-[Two or three sentences on what the table shows, written after the final run: which method is best on
-nDCG@10, how much the hybrid and the reranker add over BM25, and what the reranker costs in latency.]
+The reranked hybrid is best on every quality metric: nDCG@10 0.7109, Recall@10 0.6118 and MRR 0.7793,
+which is **+17.1 % nDCG@10, +17.7 % Recall@10 and +18.6 % MRR relative to BM25**. The reranker is what
+turns the gain into a ranking gain: over the hybrid alone it adds +0.0463 nDCG@10 and +0.0643 MRR, and
+it costs a factor of 76 in latency (33.9 ms → 2,560.8 ms median), because a cross-encoder needs one
+Transformer pass per candidate. Two results we did not expect: (i) RRF fusion by itself does **not**
+beat the single best dense model on nDCG@10 (0.6646 vs. 0.6805) – it only improves Recall@50 slightly
+(0.8743 vs. 0.8712), so the final system gets its quality from the reranker, not from the fusion; and
+(ii) the multilingual MiniLM encoder is clearly the weakest dense model (nDCG@10 0.4979), which is
+consistent with evaluating on an English-only catalogue.
 
-**Targets from section 1.** nDCG@10 of the final system (hybrid + reranker) vs. BM25: [+X %] relative
-(target [≥ 10 %]) → [met / not met]. Median retrieval + rerank latency: [X ms] (target [< 1 s]) →
-[met / not met]. The explanation and cost targets are reported in section 6.
+**Targets from section 1.** nDCG@10 of the final system (hybrid + reranker) vs. BM25: **+17.1 %**
+relative (target ≥ 10 %) → **met**. Median retrieval + rerank latency: **2,560.8 ms** (target < 1 s) →
+**not met**; the cross-encoder stage dominates and is discussed in section 7. The explanation and cost
+targets are reported in section 6.
 
-**Hardware** (`results/env.txt`): [CPU], [RAM], GPU: not used, [OS], Python [ ], torch [ ], date of
-the run [ ]. Latency depends on this machine and was measured on one laptop only.
+**Hardware** (`results/env.txt`, run of 2026-12-04 15:18): AMD64 Family 25 Model 117 Stepping 2
+(16 threads), 15.2 GB RAM, GPU: not used (PyTorch `2.15.0+cpu`), Windows-10-10.0.26300, Python 3.11.9,
+torch 2.15.0+cpu, date of the run 2026-12-04. Latency depends on this machine and was measured on one
+laptop only.
 
 ## 5.6 How to reproduce
 

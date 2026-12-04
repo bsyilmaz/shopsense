@@ -1,6 +1,6 @@
 # 1. Problem and Scope
 
-*Author: Bayram Selim Yılmaz · Draft – values in [brackets] are filled in after the final run.*
+*Author: Bayram Selim Yılmaz · The targets below were fixed before the final run; section 5 and section 6 report whether each one was met.*
 
 ## The problem
 

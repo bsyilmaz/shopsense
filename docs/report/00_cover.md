@@ -19,8 +19,3 @@
 | Kutay Büyükdereci | 220901560 |
 | Abdulkader Barakat | 229913331 |
 | Fares Mahmoud Hafez Fares | 2309015220 |
-
-Required headings (brief §10.1), one file each in this folder:
-1 Problem and Scope (01) · 2 Literature Review (02) · 3 Alternative Methods (03) · 4 Technical Architecture (04) ·
-5 Implementation and Results (05) · 6 Gain and Value (06) · 7 Limitations and Future Work (07) ·
-8 Team and Roles (08) · 9 References and AI Usage Statement (09)
