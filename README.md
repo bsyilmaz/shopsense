@@ -24,6 +24,9 @@ pip install -r requirements.txt
 cp .env.example .env               # Windows: copy .env.example .env
 ```
 
+On Windows, clone into a short path (for example `C:\shopsense`): PyTorch contains very long file
+names, and `pip install` fails in a deeply nested folder unless long paths are enabled.
+
 Put your DeepSeek API key in `.env` (`OPENAI_API_KEY=...`). The key is only needed for the
 "Explain matches" cards; search and comparison work without it.
 
