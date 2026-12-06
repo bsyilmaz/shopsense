@@ -74,6 +74,8 @@ def main() -> None:
             text = re.sub(r"<!-- AI_USAGE_TABLE.*?-->\n.*", ai_table(), text, flags=re.S)
         # a list directly after a paragraph line needs a blank line to be parsed as a list
         text = re.sub(r"(?m)^(?!- |\* |[|\s]|\d+\. )(.+)\n(?=- |1\. )", r"\1\n\n", text)
+        # bare URLs become clickable links
+        text = re.sub(r"(?<![(<\[`/\w])(https?://[^\s|)>`]*[^\s|)>`.,;:])", r"<\1>", text)
         html = markdown.markdown(text, extensions=["tables", "fenced_code", "sane_lists"])
         cls = "cover" if f.name.startswith("00_") else ""
         parts.append(f'<section class="{cls}">{html}</section>')
