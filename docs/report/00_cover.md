@@ -8,7 +8,7 @@
 | Team name | techstars |
 | Topic | T10 – Semantic Search and Matching |
 | Repository | https://github.com/bsyilmaz/shopsense |
-| Video | VIDEO_LINK_HERE |
+| Video | https://youtu.be/ttOLwBuVVys |
 | Date | December 2026 |
 
 | Member | Student ID |

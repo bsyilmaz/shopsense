@@ -11,7 +11,8 @@ query → TF-IDF / BM25  ─┐
 ```
 
 Result on our test set (400 queries, 10,063 products): nDCG@10 **0.7109** for hybrid + reranker against
-**0.6069** for BM25 (+17.1%). Full table: [results/results.csv](results/results.csv); report: [docs/report/](docs/report/).
+**0.6069** for BM25 (+17.1%). Full table: [results/results.csv](results/results.csv); report: [docs/report/](docs/report/);
+2-minute video: https://youtu.be/ttOLwBuVVys.
 
 ## Setup
 
